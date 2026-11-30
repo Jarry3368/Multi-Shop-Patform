@@ -44,7 +44,7 @@
         <div class="information footer-bottmom">
           <div class="icp">
             <li v-if="icp" class="footer-bottmom">
-              <a href="https://beian.miit.gov.cn/" target="_blank">
+              <a :href="companyUrl || undefined">
                 {{icp}}
               </a>
             </li>
