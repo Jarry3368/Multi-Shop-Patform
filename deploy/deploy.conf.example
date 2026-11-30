@@ -1,0 +1,37 @@
+# ============================================================
+# lilishop 生产部署配置模板
+# 使用方法：复制本文件为 deploy.conf，填入真实值
+# ============================================================
+
+# ---------- 服务器 SSH ----------
+SSH_HOST=你的服务器IP
+SSH_PORT=22
+SSH_USER=root
+
+# ---------- 域名 ----------
+API_DOMAIN=api.example.com
+MANAGE_DOMAIN=admin.example.com
+SELLER_DOMAIN=store.example.com
+PC_DOMAIN=www.example.com
+
+# ---------- MySQL ----------
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_DB=lilishop
+MYSQL_USER=lilishop
+MYSQL_PASSWORD=你的数据库密码
+
+# ---------- Redis（Docker 专用实例）----------
+REDIS_HOST=127.0.0.1
+REDIS_PORT=16379
+REDIS_PASSWORD=你的Redis密码
+REDIS_CONTAINER=lilishop-redis
+REDIS_IMAGE=redis:7-alpine
+
+# ---------- 服务器路径 ----------
+INSTALL_ROOT=/www/lilishop
+WWW_ROOT=/www/wwwroot
+JAVA_BIN=/usr/bin/java
+
+# JVM 内存
+JVM_XMX=512m

@@ -1,0 +1,28 @@
+# ---- 构建产物 ----
+target/
+*.class
+*.jar
+*.war
+
+# ---- 日志 ----
+lili-logs/
+*.log
+
+# ---- 本地上传文件（保留 verification 图库：部署脚本依赖）----
+manager-api/data/uploads/
+buyer-api/data/uploads/
+im-api/data/uploads/
+
+# ---- 分析临时文件（含 token 等敏感内容，勿提交）----
+analysis/_tmp/
+analysis/_tmp_*
+
+# ---- IDE / 系统 ----
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+.DS_Store
+
+# ---- ZCode 会话文件 ----
+.zcode/

@@ -1,0 +1,288 @@
+{
+ "goods": [
+  {
+   "file": "g01.png",
+   "name": "云南小黄姜",
+   "spec": "500g 装",
+   "cat": "sxsg",
+   "price": 9.9
+  },
+  {
+   "file": "g02.png",
+   "name": "水果黄瓜",
+   "spec": "1kg 装",
+   "cat": "sxsg",
+   "price": 8.8
+  },
+  {
+   "file": "g03.png",
+   "name": "有机菠菜",
+   "spec": "300g 盒装",
+   "cat": "sxsg",
+   "price": 6.5
+  },
+  {
+   "file": "g04.png",
+   "name": "赣南脐橙",
+   "spec": "5 斤装",
+   "cat": "sxsg",
+   "price": 29.9
+  },
+  {
+   "file": "g05.png",
+   "name": "海南香蕉",
+   "spec": "2kg 把装",
+   "cat": "sxsg",
+   "price": 19.9
+  },
+  {
+   "file": "g06.png",
+   "name": "红颜草莓",
+   "spec": "300g 盒装",
+   "cat": "sxsg",
+   "price": 25.8
+  },
+  {
+   "file": "g07.png",
+   "name": "黑猪五花肉",
+   "spec": "500g 冷鲜",
+   "cat": "rqdp",
+   "price": 32.8
+  },
+  {
+   "file": "g08.png",
+   "name": "谷饲原切牛排",
+   "spec": "200g 片装",
+   "cat": "rqdp",
+   "price": 39.9
+  },
+  {
+   "file": "g09.png",
+   "name": "羔羊肉卷",
+   "spec": "500g 卷装",
+   "cat": "rqdp",
+   "price": 45.0
+  },
+  {
+   "file": "g10.png",
+   "name": "散养土鸡蛋",
+   "spec": "30 枚箱装",
+   "cat": "rqdp",
+   "price": 26.8
+  },
+  {
+   "file": "g11.png",
+   "name": "三黄鸡整只",
+   "spec": "约1kg 冷鲜",
+   "cat": "rqdp",
+   "price": 29.9
+  },
+  {
+   "file": "g12.png",
+   "name": "卤水老豆腐",
+   "spec": "400g 盒装",
+   "cat": "rqdp",
+   "price": 4.5
+  },
+  {
+   "file": "g13.png",
+   "name": "三文鱼刺身段",
+   "spec": "250g 冰鲜",
+   "cat": "schx",
+   "price": 49.9
+  },
+  {
+   "file": "g14.png",
+   "name": "鲜活鲈鱼",
+   "spec": "约500g 条",
+   "cat": "schx",
+   "price": 22.8
+  },
+  {
+   "file": "g15.png",
+   "name": "带鱼中段",
+   "spec": "500g 冷冻",
+   "cat": "schx",
+   "price": 19.9
+  },
+  {
+   "file": "g16.png",
+   "name": "厄瓜多尔白虾",
+   "spec": "1kg 冷冻",
+   "cat": "schx",
+   "price": 59.9
+  },
+  {
+   "file": "g17.png",
+   "name": "鲜活梭子蟹",
+   "spec": "500g 组",
+   "cat": "schx",
+   "price": 39.9
+  },
+  {
+   "file": "g18.png",
+   "name": "蒜蓉粉丝扇贝",
+   "spec": "6 只装",
+   "cat": "schx",
+   "price": 18.8
+  },
+  {
+   "file": "g19.png",
+   "name": "五常长粒香米",
+   "spec": "5kg 袋装",
+   "cat": "lytw",
+   "price": 59.9
+  },
+  {
+   "file": "g20.png",
+   "name": "纯香调和油",
+   "spec": "5L 桶装",
+   "cat": "lytw",
+   "price": 69.9
+  },
+  {
+   "file": "g21.png",
+   "name": "雪花小麦粉",
+   "spec": "2.5kg 袋装",
+   "cat": "lytw",
+   "price": 19.9
+  },
+  {
+   "file": "g22.png",
+   "name": "零添加酿造酱油",
+   "spec": "500ml 瓶装",
+   "cat": "lytw",
+   "price": 8.9
+  },
+  {
+   "file": "g23.png",
+   "name": "小磨芝麻香油",
+   "spec": "250ml 瓶装",
+   "cat": "lytw",
+   "price": 15.8
+  },
+  {
+   "file": "g24.png",
+   "name": "牛油火锅底料",
+   "spec": "450g 块装",
+   "cat": "lytw",
+   "price": 16.9
+  },
+  {
+   "file": "g25.png",
+   "name": "每日坚果混合装",
+   "spec": "750g 礼盒",
+   "cat": "lsjy",
+   "price": 59.0
+  },
+  {
+   "file": "g26.png",
+   "name": "蜜汁猪肉脯",
+   "spec": "200g 袋装",
+   "cat": "lsjy",
+   "price": 22.8
+  },
+  {
+   "file": "g27.png",
+   "name": "零食大礼包",
+   "spec": "整箱 30 包",
+   "cat": "lsjy",
+   "price": 29.9
+  },
+  {
+   "file": "g28.png",
+   "name": "精酿原浆啤酒",
+   "spec": "500ml×6 罐",
+   "cat": "lsjy",
+   "price": 39.9
+  },
+  {
+   "file": "g29.png",
+   "name": "饮用天然水",
+   "spec": "550ml×24 瓶",
+   "cat": "lsjy",
+   "price": 26.9
+  },
+  {
+   "file": "g30.png",
+   "name": "100% 果汁饮料",
+   "spec": "1L×4 盒",
+   "cat": "lsjy",
+   "price": 25.8
+  },
+  {
+   "file": "g31.png",
+   "name": "老坛酸菜鱼",
+   "spec": "450g 加热即食",
+   "cat": "yzsc",
+   "price": 25.8
+  },
+  {
+   "file": "g32.png",
+   "name": "梅菜扣肉",
+   "spec": "400g 加热即食",
+   "cat": "yzsc",
+   "price": 22.9
+  },
+  {
+   "file": "g33.png",
+   "name": "宫保鸡丁",
+   "spec": "350g 加热即食",
+   "cat": "yzsc",
+   "price": 16.9
+  },
+  {
+   "file": "g34.png",
+   "name": "原切肥牛卷",
+   "spec": "500g 涮煮",
+   "cat": "yzsc",
+   "price": 35.8
+  },
+  {
+   "file": "g35.png",
+   "name": "火锅丸子拼盘",
+   "spec": "1kg 混装",
+   "cat": "yzsc",
+   "price": 29.9
+  },
+  {
+   "file": "g36.png",
+   "name": "烧烤食材全家福",
+   "spec": "12 串组",
+   "cat": "yzsc",
+   "price": 69.9
+  }
+ ],
+ "cats": [
+  {
+   "file": "c01.png",
+   "key": "sxsg",
+   "name": "生鲜果蔬"
+  },
+  {
+   "file": "c02.png",
+   "key": "rqdp",
+   "name": "肉禽蛋品"
+  },
+  {
+   "file": "c03.png",
+   "key": "schx",
+   "name": "水产海鲜"
+  },
+  {
+   "file": "c04.png",
+   "key": "lytw",
+   "name": "粮油调味"
+  },
+  {
+   "file": "c05.png",
+   "key": "lsjy",
+   "name": "零食酒饮"
+  },
+  {
+   "file": "c06.png",
+   "key": "yzsc",
+   "name": "预制食材"
+  }
+ ]
+}

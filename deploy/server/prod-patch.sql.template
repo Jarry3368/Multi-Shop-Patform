@@ -1,0 +1,34 @@
+-- ============================================================
+-- lilishop 生产环境修正 SQL（build-deploy.sh 渲染 @API_DOMAIN@/@INSTALL_ROOT@ 后执行）
+-- 幂等：可重复执行
+-- ============================================================
+
+-- 1) 本地文件存储：绝对路径（三应用共享目录）+ 绝对 URL 前缀（走 API 域名 /files）
+INSERT INTO `li_setting` (`id`, `create_by`, `create_time`, `delete_flag`, `update_by`, `update_time`, `setting_value`)
+VALUES ('OSS_SETTING', 'admin', NOW(6), b'0', 'admin', NOW(6),
+        '{"type":"LOCAL","localFilePath":"@INSTALL_ROOT@/data/uploads","localFileUrlPrefix":"https://@API_DOMAIN@/files"}')
+ON DUPLICATE KEY UPDATE `setting_value` =
+  '{"type":"LOCAL","localFilePath":"@INSTALL_ROOT@/data/uploads","localFileUrlPrefix":"https://@API_DOMAIN@/files"}';
+
+-- 2) 滑块验证码图库 URL：本地 127.0.0.1 -> 生产 API 域名（不改会导致验证码接口 500）
+UPDATE `li_verification_source`
+SET `resource` = REPLACE(`resource`, 'http://127.0.0.1:8887', 'https://@API_DOMAIN@')
+WHERE `resource` LIKE '%127.0.0.1:8887%';
+
+-- 2.1) 官方全量 dump 不含图库数据（空表会导致 nextInt(0) 崩），幂等补齐 8 条
+INSERT IGNORE INTO `li_verification_source` (`id`, `create_by`, `create_time`, `delete_flag`, `update_by`, `update_time`, `name`, `resource`, `type`) VALUES
+(1,'admin',NOW(6),b'0','admin',NOW(6),'bg0','https://@API_DOMAIN@/files/verification/bg0.jpg','RESOURCE'),
+(2,'admin',NOW(6),b'0','admin',NOW(6),'bg1','https://@API_DOMAIN@/files/verification/bg1.jpg','RESOURCE'),
+(3,'admin',NOW(6),b'0','admin',NOW(6),'bg2','https://@API_DOMAIN@/files/verification/bg2.jpg','RESOURCE'),
+(4,'admin',NOW(6),b'0','admin',NOW(6),'bg3','https://@API_DOMAIN@/files/verification/bg3.jpg','RESOURCE'),
+(5,'admin',NOW(6),b'0','admin',NOW(6),'bg4','https://@API_DOMAIN@/files/verification/bg4.jpg','RESOURCE'),
+(6,'admin',NOW(6),b'0','admin',NOW(6),'bg5','https://@API_DOMAIN@/files/verification/bg5.jpg','RESOURCE'),
+(101,'admin',NOW(6),b'0','admin',NOW(6),'slider0','https://@API_DOMAIN@/files/verification/slider0.png','SLIDER'),
+(102,'admin',NOW(6),b'0','admin',NOW(6),'slider1','https://@API_DOMAIN@/files/verification/slider1.png','SLIDER');
+
+-- 3) 统一重置账号密码为 bcrypt(md5('123456'))
+--    （前端登录发送 md5(密码)，库里必须存 bcrypt(md5) —— 上线后请尽快在后台改密）
+--    hash 已离线验证：bcrypt.checkpw(md5('123456'), hash) == True
+UPDATE `li_admin_user` SET `password` = '$2b$10$W1XLeJKM.X9QhbzZgkgE1es0t7xu9fJJiG.lrk8reIg1A3QgL/StG' WHERE `username` = 'admin';
+UPDATE `li_member`  SET `password` = '$2b$10$W1XLeJKM.X9QhbzZgkgE1es0t7xu9fJJiG.lrk8reIg1A3QgL/StG'
+ WHERE `username` IN ('15810610731','13011111111','merchant01');

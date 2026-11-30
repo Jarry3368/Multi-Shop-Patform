@@ -1,0 +1,73 @@
+# ============================================================
+# lilishop API 反向代理片段
+# 用法：宝塔面板 -> 网站 -> api 站点 -> 设置 -> 配置文件，
+#       把下面整段粘贴进 server{ ... } 内（443 那个 server 块）
+# ============================================================
+
+client_max_body_size 25m;
+
+# ---------- 平台端 /manager 与商家端 /store -> manager-api(8887) ----------
+location /manager/ {
+    proxy_pass http://127.0.0.1:8887;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;
+}
+location /store/ {
+    proxy_pass http://127.0.0.1:8887;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;
+}
+
+# ---------- 买家端 /buyer -> buyer-api(8888) ----------
+location /buyer/ {
+    proxy_pass http://127.0.0.1:8888;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;
+}
+
+# ---------- IM：HTTP 接口 + WebSocket 长连接 -> im-api(8885) ----------
+location /lili/ {
+    proxy_pass http://127.0.0.1:8885;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+}
+location /seat/ {
+    proxy_pass http://127.0.0.1:8885;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 3600s;
+}
+
+# ---------- 上传文件：直接走 Nginx 静态（不经过 Java，性能更好） ----------
+# ^~ 使前缀匹配优先于宝塔默认的正则静态规则，否则 /files/xx.jpg 会被宝塔的
+# location ~ .*\.(jpg|png...)$ 抢先匹配导致到站点根目录找文件而 404
+location ^~ /files/ {
+    alias @INSTALL_ROOT@/data/uploads/;
+    expires 7d;
+    access_log off;
+}
+
+# ---------- 健康检查仅本机可用，不对外暴露细节 ----------
+location = /healthz {
+    access_log off;
+    return 200 "ok";
+}

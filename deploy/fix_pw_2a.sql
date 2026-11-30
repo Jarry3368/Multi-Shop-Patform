@@ -1,0 +1,1 @@
+UPDATE li_member SET password='$2a$10$L9x9plx3yXFysADwRBDGoutwR4Jtz9yoXicF5Ww3gRVi8lvRrmBBa' WHERE id=2127108933188325376;

@@ -1,0 +1,23 @@
+# ============================================================
+# lilishop 外置生产配置（Spring Boot 自动加载 jar 同目录 ./config/application.yml，
+# 仅覆盖需要改的项，其余沿用 jar 内默认值）
+# 由 build-deploy.sh 渲染占位符后部署到每个应用的 config/application.yml
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:mysql://@MYSQL_HOST@:@MYSQL_PORT@/@MYSQL_DB@?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: @MYSQL_USER@
+    password: @MYSQL_PASSWORD@
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+  data:
+    redis:
+      host: @REDIS_HOST@
+      port: @REDIS_PORT@
+      # 宝塔 Redis 若未设密码，删除下面这行
+      password: @REDIS_PASSWORD@
+
+lili:
+  system:
+    # 生产必须关闭演示模式（否则改密码等写操作被拦截）
+    isDemoSite: false
