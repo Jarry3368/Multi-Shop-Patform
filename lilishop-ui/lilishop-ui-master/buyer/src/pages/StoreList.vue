@@ -25,7 +25,6 @@
             </template>
             共找到 <span class="num">{{ total }}</span> 家店铺
           </span>
-          <el-checkbox v-model="selfOnly" @change="changeSelfOnly">只看自营</el-checkbox>
         </div>
       </div>
 
@@ -165,7 +164,6 @@ const sortTools = [
   { title: "服务评分", value: "serviceScore" },
 ];
 const sortIndex = ref(0);
-const selfOnly = ref(false);
 
 const params = reactive({
   pageNumber: 1,
@@ -236,11 +234,6 @@ function changeSort(index) {
   getStoreList();
 }
 
-function changeSelfOnly() {
-  params.pageNumber = 1;
-  getStoreList();
-}
-
 function changePageSize(size) {
   params.pageSize = size;
   params.pageNumber = 1;
@@ -256,7 +249,6 @@ function getStoreList() {
     delete query.order;
   }
   if (!query.storeName) delete query.storeName;
-  if (selfOnly.value) query.selfOperated = true;
   shopList(query)
     .then((res) => {
       if (seq !== requestSeq) return;
