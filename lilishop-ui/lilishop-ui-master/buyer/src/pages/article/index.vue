@@ -41,8 +41,12 @@
             <el-button link type="primary" @click="retryContent">重新加载</el-button>
           </div>
           <el-skeleton v-if="contentLoading" :rows="5" animated />
+          <div class="cate-intro" v-show="showList && !contentLoading && !contentError">
+            <h3>{{ activeCateName || '全部文章' }}</h3>
+            <p>{{ cateIntro }}</p>
+          </div>
           <ul class="article-list" v-show="showList && !contentLoading && !contentError">
-            <li v-if="!articleList.length" class="article-empty">暂无文章</li>
+            <li v-if="!articleList.length" class="article-empty">本分类下暂无文章，可查看上方介绍或切换其他分类。</li>
             <li v-for="(article, index) in articleList" :key="article.id || index" @click="getDetail(article.id)">
               {{ article.title }}
             </li>
@@ -62,7 +66,7 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import TopBar from '@/components/indexDecorate/components/TopBar.vue';
 import SearchHeader from '@/components/indexDecorate/components/SearchHeader.vue';
 import { useRoute } from 'vue-router'
@@ -87,6 +91,37 @@ const contentError = ref('')
 const contentLoading = ref(false)
 const detailId = ref('')
 let contentRequestId = 0
+
+/** 各分类介绍文案（按分类名匹配，覆盖不到的走兜底文案） */
+const CATE_INTRO = {
+  商品管理: '商品发布、编辑、规格设置、库存管理与促销计算规则等操作指南，帮助商家高效管理店内餐饮食材商品。',
+  店铺开店: '商家入驻流程、资质要求与账号注册指引，三步开启您的餐饮食材生意。',
+  订单管理: '订单发货、收货地址修改、发货时效等说明，保障每一笔订单高效履约。',
+  营销管理: '满减、秒杀、拼团、优惠券等营销工具的使用教程，助力店铺提升销量与复购。',
+  设置: '店铺基础信息、客服坐席、物流配送等设置指引，打造专业的店铺形象。',
+  财务管理: '对账流程、流水查询、结算规则说明，让资金往来清晰透明。',
+  常见问题: '买家与商家最常咨询的问题汇总，快速找到您关心的答案。',
+  关于我们: '了解 PetSX 甄选——专注餐饮食材的甄选平台，产地直采、冷链直达。',
+  平台信息: '平台资质证照、用户协议、隐私策略等信息的公示与说明。',
+  平台公告: '平台功能更新、活动规则与重要公告，第一时间掌握平台动态。',
+  店铺入驻协议: '商家入驻 PetSX 甄选的法律协议文本，入驻前请仔细阅读。',
+  招商代理: '招商合作与区域代理政策说明，携手拓展餐饮食材市场。',
+  公告: '平台运营相关的操作教程与规则说明。'
+}
+const activeCateName = computed(() => {
+  const key = String(activeName.value || '')
+  if (!key) return ''
+  const find = (nodes) => {
+    for (const n of nodes || []) {
+      if (String(n.id) === key) return n.articleCategoryName
+      const hit = find(n.children)
+      if (hit) return hit
+    }
+    return ''
+  }
+  return find(list.value)
+})
+const cateIntro = computed(() => CATE_INTRO[activeCateName.value] || '这里是 PetSX 甄选帮助中心，点击文章标题即可查看详细内容。')
 
 /** 切换分类时重置分页，并使之前的列表或正文请求失效。 */
 function onSelect(id) {
@@ -253,11 +288,33 @@ onMounted(() => {
   padding: 4px 28px 12px;
 }
 
+.cate-intro {
+  margin: 14px 0 6px;
+  padding: 14px 18px;
+  background: #fff8f5;
+  border-left: 3px solid $theme_color;
+  border-radius: 4px;
+
+  h3 {
+    margin: 0 0 6px;
+    color: #171a26;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
 .article-list {
   margin: 0;
   padding: 0;
   list-style: none;
-
   li {
     margin: 0 -28px;
     padding: 16px 28px;
