@@ -72,7 +72,11 @@
     <div v-else class="store-goods-section">
       <div class="store-goods-hd">{{ cateName }}</div>
       <div class="goods-list">
-        <empty v-if="goodsList.length === 0"/>
+        <div v-if="goodsLoading" class="goods-loading">
+          <el-icon class="loading-icon is-loading"><Loading /></el-icon>
+          <span>正在加载中，请稍候…</span>
+        </div>
+        <empty v-else-if="goodsList.length === 0"/>
         <template v-else>
         <div
           v-for="(item, index) in goodsList"
@@ -121,7 +125,7 @@
 import { reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { Message, Modal } from "@/utils/message";
-import { ArrowDown, StarFilled } from '@element-plus/icons-vue';
+import { ArrowDown, Loading, StarFilled } from '@element-plus/icons-vue';
 import {getCateById, getDetailById} from "@/api/shopentry";
 import {
   cancelStoreCollect,
@@ -157,6 +161,7 @@ const showFloorView = ref(false); // 是否展示楼层装修（有有效装修�
 const storeMsg = ref({}); // 店铺信息
 const cateList = ref([]); // 店铺分裂
 const goodsList = ref([]); // 商品列表
+const goodsLoading = ref(false); // 商品加载中
 const total = ref(0); // 商品数量
 const params = reactive({
   // 请求参数
@@ -291,6 +296,7 @@ function getCateList() {
 
 function getGoodsList() {
   // 商品信息
+  goodsLoading.value = true;
   goodsListApi(params)
     .then((res) => {
       if (res.success) {
@@ -300,6 +306,9 @@ function getGoodsList() {
     })
     .catch((err) => {
       console.warn('获取商品列表失败', err);
+    })
+    .finally(() => {
+      goodsLoading.value = false;
     });
 }
 
@@ -623,6 +632,23 @@ window.onscroll = () => {
   margin: 0;
   padding: 12px 16px 4px;
   box-sizing: border-box;
+}
+
+.goods-loading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 70px 0;
+  color: #909399;
+  font-size: 14px;
+
+  .loading-icon {
+    font-size: 30px;
+    color: $theme_color;
+  }
 }
 
 .goods-show-info {
