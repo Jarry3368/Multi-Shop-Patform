@@ -24,7 +24,7 @@
         <div class="servece-type">
           <div class="servece-type-info" v-for="(guide, index) in guideArr" :key="index">
             <ul>
-              <li v-for="(item, index) in guide" :key="index" @click="goArticle">{{item}}</li>
+              <li v-for="(item, index) in guide" :key="index" @click="goArticle()">{{item}}</li>
             </ul>
           </div>
         </div>
@@ -32,8 +32,8 @@
         <div class="friend-link flex">
           <div class="friend-link-item">
             <ul>
-              <li v-for="(link, index) in moreLink" :key="index" @click="goArticle">
-                <span class="link-item" :class="{'link-last-item': index === 4}">{{link}}</span>
+              <li v-for="(link, index) in moreLink" :key="index" @click="goArticle(link.articleId)">
+                <span class="link-item" :class="{'link-last-item': index === 4}">{{ link.label }}</span>
               </li>
 
             </ul>
@@ -80,12 +80,19 @@ const guideArr = ref([
   ["支付方式", "在线支付", "公司转账", "余额支付", "积分支付"],
   ["售后服务", "售后政策", "退款说明", "返修/退货", "取消订单"],
 ])
-const moreLink = ref(["关于我们", "联系我们", "联系客服", "商家帮助", "隐私政策"]) // 更多链接
+// 更多链接：label 显示文字，articleId 为帮助中心文章 ID（点击直达）
+const moreLink = ref([
+  { label: "关于我们", articleId: "1371992635077558272" }, // 证照信息
+  { label: "联系我们", articleId: "8810000000000000009" },
+  { label: "联系客服", articleId: "8810000000000000009" },
+  { label: "商家帮助", articleId: "1347429491832283136" }, // 商家申请开店
+  { label: "隐私政策", articleId: "1371779927900160000" }, // 隐私策略
+])
 const year = ref(new Date().getFullYear()) // 当前年份
 
-function goArticle() {
-  // 跳转文章页
-  router.push("/article")
+function goArticle(articleId) {
+  // 跳转文章页（带文章 ID 直达详情，无 ID 进列表）
+  router.push(articleId ? { path: "/article", query: { id: articleId } } : "/article")
 }
 </script>
 
