@@ -66,12 +66,6 @@
                     {{ formatRegion(store.storeAddressPath) }}
                   </span>
                 </div>
-                <div class="field-row">
-                  <span class="field-label">工商信息</span>
-                  <span class="field-value">
-                    <span class="licence-btn" @click.stop="openLicence(store)">[查看详情]</span>
-                  </span>
-                </div>
               </div>
 
               <div class="store-ops">
@@ -130,54 +124,6 @@
       </div>
     </div>
 
-    <!-- 工商资质信息弹窗 -->
-    <el-dialog
-      v-model="licenceDialogVisible"
-      title="工商资质信息公示"
-      width="520px"
-      align-center
-      destroy-on-close
-    >
-      <div v-loading="licenceLoading" class="licence-modal">
-        <template v-if="licenceData">
-          <div class="licence-row">
-            <span class="l-label">店铺名称</span>
-            <span class="l-val">{{ currentStore?.storeName || '-' }}</span>
-          </div>
-          <div class="licence-row" v-if="licenceData.companyName">
-            <span class="l-label">企业名称</span>
-            <span class="l-val">{{ licenceData.companyName }}</span>
-          </div>
-          <div class="licence-row" v-if="licenceData.companyAddressPath || licenceData.companyAddress">
-            <span class="l-label">企业住所</span>
-            <span class="l-val">
-              {{ formatRegion(licenceData.companyAddressPath) }} {{ licenceData.companyAddress || '' }}
-            </span>
-          </div>
-          <div class="licence-row" v-if="licenceData.scope">
-            <span class="l-label">经营范围</span>
-            <span class="l-val">{{ licenceData.scope }}</span>
-          </div>
-          <div class="licence-photo-box">
-            <div class="photo-title">营业执照电子版</div>
-            <div v-if="licenceData.licencePhoto" class="photo-wrap">
-              <el-image
-                :src="licenceData.licencePhoto"
-                :preview-src-list="[licenceData.licencePhoto]"
-                fit="contain"
-                class="licence-img"
-              />
-              <div class="photo-hint">点击图片可放大查看</div>
-            </div>
-            <div v-else class="photo-empty">暂未上传营业执照电子版</div>
-          </div>
-        </template>
-        <div v-else-if="!licenceLoading" class="licence-none">
-          暂未查询到该店铺的工商资质信息
-        </div>
-      </div>
-    </el-dialog>
-
     <BaseFooter></BaseFooter>
   </div>
 </template>
@@ -201,7 +147,7 @@ import storage from "@/plugins/storage";
 import GoodsThumb from "@/components/goods/GoodsThumb.vue";
 import TopBar from '@/components/indexDecorate/components/TopBar.vue';
 import SearchHeader from '@/components/indexDecorate/components/SearchHeader.vue';
-import { shopList, getLicencePhoto } from "@/api/shopentry";
+import { shopList } from "@/api/shopentry";
 import { goodsList as goodsListApi } from "@/api/goods";
 import { cancelStoreCollect, collectStore, isStoreCollection } from "@/api/member";
 
@@ -241,12 +187,6 @@ const goodsMap = reactive({});
 const collectedMap = reactive({});
 let requestSeq = 0;
 
-// 工商资质弹窗状态
-const licenceDialogVisible = ref(false);
-const licenceLoading = ref(false);
-const currentStore = ref(null);
-const licenceData = ref(null);
-
 const emptyTitle = computed(() =>
   params.storeName ? `没有找到与“${params.storeName}”相关的店铺` : "暂无店铺"
 );
@@ -273,28 +213,6 @@ function formatRegion(path) {
     }
   });
   return deduped.join("") || "暂未填写";
-}
-
-// 打开工商资质信息弹窗
-function openLicence(store) {
-  currentStore.value = store;
-  licenceData.value = null;
-  licenceDialogVisible.value = true;
-  licenceLoading.value = true;
-  getLicencePhoto(store.id)
-    .then((res) => {
-      if (res && res.success && res.result) {
-        licenceData.value = res.result;
-      } else {
-        licenceData.value = null;
-      }
-    })
-    .catch(() => {
-      licenceData.value = null;
-    })
-    .finally(() => {
-      licenceLoading.value = false;
-    });
 }
 
 // 搜索框（店铺模式）回调：写入 URL，便于刷新 / 回退
@@ -668,18 +586,6 @@ $theme_light: color-mix(in srgb, #{$theme_color} 8%, #fff);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-
-  .licence-btn {
-    color: #2d8cf0;
-    cursor: pointer;
-    font-weight: 500;
-    user-select: none;
-
-    &:hover {
-      color: $theme_color;
-      text-decoration: underline;
-    }
-  }
 }
 
 .store-ops {
@@ -799,80 +705,5 @@ $theme_light: color-mix(in srgb, #{$theme_color} 8%, #fff);
   display: flex;
   justify-content: flex-end;
   margin-top: 20px;
-}
-
-/* ---------------工商资质弹窗------------------- */
-.licence-modal {
-  min-height: 160px;
-  padding: 8px 12px 16px;
-
-  .licence-row {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 12px;
-    font-size: 14px;
-    line-height: 20px;
-
-    .l-label {
-      flex-shrink: 0;
-      width: 70px;
-      color: #999;
-      font-weight: 500;
-    }
-
-    .l-val {
-      flex: 1;
-      color: #333;
-      word-break: break-all;
-    }
-  }
-
-  .licence-photo-box {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px dashed #eee;
-
-    .photo-title {
-      font-size: 14px;
-      font-weight: 500;
-      color: #333;
-      margin-bottom: 10px;
-    }
-
-    .photo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-
-      .licence-img {
-        max-width: 100%;
-        max-height: 260px;
-        border: 1px solid #eee;
-        border-radius: 4px;
-        background: #fafafa;
-        cursor: zoom-in;
-      }
-
-      .photo-hint {
-        margin-top: 6px;
-        font-size: 12px;
-        color: #999;
-      }
-    }
-
-    .photo-empty {
-      padding: 20px 0;
-      text-align: center;
-      color: #bbb;
-      font-size: 13px;
-    }
-  }
-
-  .licence-none {
-    padding: 40px 0;
-    text-align: center;
-    color: #999;
-    font-size: 14px;
-  }
 }
 </style>
